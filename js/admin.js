@@ -23,7 +23,7 @@ function loginView(msg){
 }
 
 /* ---------- 틀 ---------- */
-var NAV=[["dash","대시보드"],["edit/new","새 기사 쓰기"],["articles","기사 목록·수정"],["members","회원·권한 관리"],["sections","메뉴·섹션"],["banners","배너"],["inbox","접수함"],["network","선교 네트워크 관리"],["applications","선교사·기자단 승인"],["pages","고정 페이지"],["settings","사이트 설정"]];
+var NAV=[["dash","대시보드"],["edit/new","새 기사 쓰기"],["articles","기사 목록·수정"],["members","회원·권한 관리"],["sections","메뉴·섹션"],["banners","배너"],["inbox","접수함"],["network","선교 네트워크 관리"],["applications","선교사·기자단 승인"],["pages","고정 페이지"],["settings","사이트 설정"],["password","비밀번호 변경"]];
 async function start(){
   document.body.className="";
   secs=await TN.sections();
@@ -51,6 +51,23 @@ function drawVisits(){
       '<p class="muted">방문자는 같은 브라우저를 하루에 한 번만 셉니다(한국 시간 기준). 2026년 11월 19일부터 집계했습니다.</p>';
   }).catch(function(e){ box.innerHTML='<h3>방문자 현황</h3><p class="muted">'+E(e.message)+'</p>'; });
 }
+VIEWS.password=async function(m){
+  m.innerHTML='<div class="bar"><h2>관리자 비밀번호 변경</h2></div>'+
+    '<form class="card form" id="pwf" autocomplete="off"><p>지금 로그인한 계정의 비밀번호를 바꿉니다. 아이디(admin)는 그대로입니다.</p>'+
+    '<p class="muted">6자 이상이면 숫자만으로도 됩니다. 바꾸면 <b>이 화면을 뺀 다른 PC·휴대폰의 로그인이 모두 풀립니다.</b> 새 비밀번호는 꼭 필요한 분에게만 알려 주세요.</p>'+
+    '<label>새 비밀번호<input type="password" name="p1" autocomplete="new-password" minlength="6" required></label>'+
+    '<label>새 비밀번호 한 번 더<input type="password" name="p2" autocomplete="new-password" minlength="6" required></label>'+
+    '<div class="row"><button class="btn" type="submit">비밀번호 바꾸기</button></div><p class="err" id="pwmsg" role="status"></p></form>';
+  $("#pwf").onsubmit=async function(e){
+    e.preventDefault(); var f=new FormData(this), a=String(f.get("p1")||""), b=String(f.get("p2")||""), msg=$("#pwmsg"), btn=this.querySelector("button");
+    msg.style.color=""; if(a!==b){msg.textContent="두 칸의 비밀번호가 서로 다릅니다.";return;}
+    if(!TN.changePassword){msg.textContent="운영서버에 연결된 사이트에서만 바꿀 수 있습니다.";return;}
+    btn.disabled=true; msg.textContent="바꾸는 중...";
+    var r=await TN.changePassword(a); btn.disabled=false;
+    if(r.ok){ this.reset(); msg.style.color="#0a7a3d"; msg.textContent="비밀번호를 바꿨습니다."+(r.others?" 다른 기기의 로그인은 모두 해제했습니다.":" 다른 기기 로그인 해제는 확인되지 않았습니다. 운영 담당자에게 알려 주세요."); }
+    else msg.textContent=r.msg;
+  };
+};
 VIEWS.dash=async function(m){
   var pub=await TN.list("articles",{filters:{status:"eq.published"},limit:1}), dr=await TN.list("articles",{filters:{status:"eq.draft"},limit:1}),
       inb=await TN.list("posts",{filters:{status:"eq.open"},limit:1});

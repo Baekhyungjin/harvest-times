@@ -117,6 +117,22 @@ TN.signIn = async function (id,pw) {
   } catch (e) { return {ok:false,msg:errorFor(e,true).message}; }
 };
 TN.signOut = async function () { await ready(); await run(client.auth.signOut({scope:'local'}), true); cacheUser(null); };
+TN.changePassword = async function (pw) {
+  await ready();
+  pw = String(pw || '');
+  if (pw.length < 6) return {ok:false,msg:'비밀번호는 6자 이상이어야 합니다.'};
+  try {
+    var r = await client.auth.updateUser({password:pw});
+    if (r.error) {
+      var c = String(r.error.code || ''), t = String(r.error.message || '');
+      if (c === 'same_password' || /different from the old/i.test(t)) return {ok:false,msg:'지금 쓰는 비밀번호와 다른 비밀번호를 넣어 주세요.'};
+      if (c === 'reauthentication_needed' || /reauthentication/i.test(t)) return {ok:false,msg:'보안을 위해 로그아웃 후 다시 로그인한 다음 바꿔 주세요.'};
+      throw r.error;
+    }
+    var o = await client.auth.signOut({scope:'others'});
+    return {ok:true, others:!o.error};
+  } catch (e) { return {ok:false,msg:errorFor(e,true).message}; }
+};
 var READ = ['articles','sections','settings','banners','pages','posts'];
 function tableName(table) { if (!READ.includes(table)) throw safeError('지원하지 않는 데이터 요청입니다.'); return table; }
 function filter(query, key, input) {
