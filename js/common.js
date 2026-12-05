@@ -1,7 +1,7 @@
 (function(){
 var E = TN.esc;
 var U = window.TNUI = {};
-U.q = function(k){ return new URLSearchParams(location.search).get(k); };
+U.q = function(k){ var v=new URLSearchParams(location.search).get(k); if(v==null&&k==="s"&&window.TN_SEC) v=String(window.TN_SEC); return v; };
 U.netTab = function(s){
   if(!s) return null;
   var all=U.sections||[], par=all.filter(function(x){return x.id===s.parent_id;})[0];
@@ -13,15 +13,20 @@ U.netTab = function(s){
   return null;
 };
 U.secUrl = function(s){
-  var nt=U.netTab(s); if(nt) return "network.html"+(nt==="all"?"":"?tab="+nt);
-  if(s.id===7001||s.id===7111)return "mall.html?view=mall";
-  if(s.id===7112)return "mall.html?view=pension";
-  if(s.kind==="board") return "board.html?b="+encodeURIComponent(s.code)+"&s="+s.id;
-  if(s.kind==="page") return "page.html?slug="+encodeURIComponent(s.code);
+  var nt=U.netTab(s); if(nt) return "network"+(nt==="all"?"":"?tab="+nt);
+  if(s.id===7001||s.id===7111)return "mall?view=mall";
+  if(s.id===7112)return "mall?view=pension";
+  if(s.kind==="board") return "board?b="+encodeURIComponent(s.code)+"&s="+s.id;
+  if(s.kind==="page") return "page?slug="+encodeURIComponent(s.code);
   if(s.kind==="link"&&s.link_url) return TN.safeLink(s.link_url)||"#";
-  return "list.html?s="+s.id;
+  var sl=U.slugOf(s); return sl?sl+"/":"list.html?s="+s.id;
 };
-U.artUrl = function(a){ return "article.html?id="+a.id; };
+U.slugOf = function(s){
+  if(!s||!window.TN_SLUG) return null;
+  if(!U._slugMap||U._slugSrc!==U.sections){ U._slugMap=TN_SLUG.map(U.sections||[]); U._slugSrc=U.sections; }
+  return U._slugMap[s.id]||null;
+};
+U.artUrl = function(a){ return "news/"+a.id; };
 U.thumb = function(a,cls){
   if(a && a.image_url) return '<div class="thumb '+(cls||"")+'"><img src="'+E(a.image_url)+'" alt="" loading="lazy"></div>';
   return '<div class="thumb sk '+(cls||"")+'"></div>';
