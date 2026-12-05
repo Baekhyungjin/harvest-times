@@ -28,16 +28,8 @@
   "slug": "mission-updates"
  },
  {
-  "id": 7124,
-  "slug": "mission-conference"
- },
- {
   "id": 8001,
   "slug": "update"
- },
- {
-  "id": 2112,
-  "slug": "diaspora"
  },
  {
   "id": 7112,
@@ -48,24 +40,32 @@
   "slug": "lectures"
  },
  {
+  "id": 7124,
+  "slug": "mission-conference"
+ },
+ {
   "id": 7126,
   "slug": "alumni"
  },
  {
-  "id": 7117,
-  "slug": "faculty"
+  "id": 2112,
+  "slug": "report"
+ },
+ {
+  "id": 7130,
+  "slug": "world"
+ },
+ {
+  "id": 7129,
+  "slug": "marriage-school"
  },
  {
   "id": 7115,
   "slug": "welfare-notices"
  },
  {
-  "id": 2001,
-  "slug": "magazine"
- },
- {
-  "id": 7129,
-  "slug": "marriage-school"
+  "id": 7117,
+  "slug": "faculty"
  },
  {
   "id": 3112,
@@ -74,6 +74,10 @@
  {
   "id": 8111,
   "slug": "events"
+ },
+ {
+  "id": 2001,
+  "slug": "magazine"
  },
  {
   "id": 7125,
@@ -96,12 +100,12 @@
   "slug": "archive"
  },
  {
-  "id": 6001,
-  "slug": "time-tv"
- },
- {
   "id": 7123,
   "slug": "president-column"
+ },
+ {
+  "id": 6001,
+  "slug": "time-tv"
  },
  {
   "id": 7001,
