@@ -4,36 +4,32 @@
   "slug": "students"
  },
  {
-  "id": 5111,
-  "slug": "appointed-reporters"
- },
- {
-  "id": 1111,
-  "slug": "univ-news"
- },
- {
   "id": 2111,
   "slug": "cover-story"
- },
- {
-  "id": 7127,
-  "slug": "online-course"
  },
  {
   "id": 1001,
   "slug": "news"
  },
  {
+  "id": 5111,
+  "slug": "appointed-reporters"
+ },
+ {
+  "id": 7127,
+  "slug": "online-course"
+ },
+ {
+  "id": 1111,
+  "slug": "univ-news"
+ },
+ {
   "id": 3111,
   "slug": "mission-updates"
  },
  {
-  "id": 8001,
-  "slug": "update"
- },
- {
-  "id": 7112,
-  "slug": "pension-system"
+  "id": 7126,
+  "slug": "alumni"
  },
  {
   "id": 1112,
@@ -44,44 +40,44 @@
   "slug": "mission-conference"
  },
  {
-  "id": 7126,
-  "slug": "alumni"
+  "id": 8001,
+  "slug": "update"
+ },
+ {
+  "id": 7112,
+  "slug": "pension-system"
  },
  {
   "id": 2112,
   "slug": "report"
  },
  {
-  "id": 7130,
-  "slug": "world"
+  "id": 3112,
+  "slug": "partner-events"
  },
  {
   "id": 7129,
   "slug": "marriage-school"
  },
  {
-  "id": 7115,
-  "slug": "welfare-notices"
- },
- {
-  "id": 7117,
-  "slug": "faculty"
- },
- {
-  "id": 3112,
-  "slug": "partner-events"
+  "id": 2001,
+  "slug": "magazine"
  },
  {
   "id": 8111,
   "slug": "events"
  },
  {
-  "id": 2001,
-  "slug": "magazine"
+  "id": 7117,
+  "slug": "faculty"
  },
  {
-  "id": 7125,
-  "slug": "academy"
+  "id": 7130,
+  "slug": "world"
+ },
+ {
+  "id": 7115,
+  "slug": "welfare-notices"
  },
  {
   "id": 7118,
@@ -92,23 +88,35 @@
   "slug": "photo-sketch"
  },
  {
+  "id": 7125,
+  "slug": "academy"
+ },
+ {
   "id": 7119,
   "slug": "journal"
- },
- {
-  "id": 2114,
-  "slug": "archive"
- },
- {
-  "id": 7123,
-  "slug": "president-column"
  },
  {
   "id": 6001,
   "slug": "time-tv"
  },
  {
+  "id": 7123,
+  "slug": "president-column"
+ },
+ {
+  "id": 2114,
+  "slug": "archive"
+ },
+ {
   "id": 7001,
   "slug": "market"
+ },
+ {
+  "id": 7131,
+  "slug": "harvesttv1"
+ },
+ {
+  "id": 7132,
+  "slug": "harvesttv2"
  }
 ]
