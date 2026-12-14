@@ -78,16 +78,17 @@ const kdate = (d) => { const x = new Date(new Date(d).getTime() + 9 * 3600e3); r
   const keepFiles = new Set();
   for (const a of arts) {
     const sec = secById.get(a.section_id);
-    if (!sec) continue; // 숨긴 메뉴의 기사는 제외
-    const parent = sec.parent_id ? secById.get(sec.parent_id) : null;
+    // 숨긴 메뉴의 기사도 첫 화면 등에 노출되므로 페이지는 만든다(메뉴 표시만 생략).
+    const parent = sec && sec.parent_id ? secById.get(sec.parent_id) : null;
     const url = BASE + 'news/' + a.id;
     const title = text(a.title);
     const desc = clip(text(a.summary) || text(a.subtitle) || text(a.body), 150) || DEFAULT_DESC;
     const img = a.image_url ? abs(a.image_url) : OG_DEFAULT;
-    const ld = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: clip(title, 110), description: desc, image: [img], datePublished: a.published_at, dateModified: a.updated_at || a.published_at, author: { '@type': 'Person', name: a.author || SITE }, publisher: { '@type': 'Organization', name: SITE, logo: { '@type': 'ImageObject', url: abs('apple-touch-icon.png') } }, mainEntityOfPage: url, articleSection: sec.name };
+    const ld = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: clip(title, 110), description: desc, image: [img], datePublished: a.published_at, dateModified: a.updated_at || a.published_at, author: { '@type': 'Person', name: a.author || SITE }, publisher: { '@type': 'Organization', name: SITE, logo: { '@type': 'ImageObject', url: abs('apple-touch-icon.png') } }, mainEntityOfPage: url };
+    if (sec) ld.articleSection = sec.name;
     const crumbItems = [{ '@type': 'ListItem', position: 1, name: SITE, item: BASE }];
     if (parent) crumbItems.push({ '@type': 'ListItem', position: 2, name: parent.name, item: BASE + secPath(parent) });
-    crumbItems.push({ '@type': 'ListItem', position: crumbItems.length + 1, name: sec.name, item: BASE + secPath(sec) });
+    if (sec) crumbItems.push({ '@type': 'ListItem', position: crumbItems.length + 1, name: sec.name, item: BASE + secPath(sec) });
     const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbItems };
     let h = template.replace('<meta charset="utf-8">', '<meta charset="utf-8"><base href="../">')
       .replace(/<title>[^<]*<\/title>/, '<title>' + esc(title) + ' - ' + esc(SITE) + '</title>')
@@ -105,8 +106,8 @@ const kdate = (d) => { const x = new Date(new Date(d).getTime() + 9 * 3600e3); r
       .replace(/<meta name="twitter:image" content="[^"]*">/, '<meta name="twitter:image" content="' + esc(img) + '">')
       .replace(/<meta name="twitter:image:alt" content="[^"]*">/, '<meta name="twitter:image:alt" content="' + esc(title) + '">');
     if (a.image_url) h = h.replace(/<meta property="og:image:(type|width|height)" content="[^"]*">\n?/g, '');
-    h = h.replace('<!-- BRAND META END -->', '<meta property="article:published_time" content="' + esc(a.published_at) + '">\n<meta property="article:section" content="' + esc(sec.name) + '">\n<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>\n<script type="application/ld+json">' + JSON.stringify(crumbs).replace(/</g, '\\u003c') + '</script>\n<!-- BRAND META END -->');
-    const body = '<div class="wrap"><main class="art static-art"><p class="cat"><a href="' + esc(secPath(sec)) + '">' + esc(sec.name) + '</a></p><h1>' + esc(title) + '</h1>' + (a.subtitle ? '<p class="sub">' + esc(text(a.subtitle)) + '</p>' : '') + '<p class="meta">' + esc(a.author || SITE) + ' · ' + esc(kdate(a.published_at)) + '</p>' + (a.image_url ? '<figure><img src="' + esc(a.image_url) + '" alt="' + esc(title) + '"></figure>' : '') + '<div class="page-body">' + cleanBody(a.body) + '</div><p><a href="article.html?id=' + a.id + '">하베스트 타임스에서 기사 보기</a></p></main></div>';
+    h = h.replace('<!-- BRAND META END -->', '<meta property="article:published_time" content="' + esc(a.published_at) + '">' + (sec ? '\n<meta property="article:section" content="' + esc(sec.name) + '">' : '') + '\n<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>\n<script type="application/ld+json">' + JSON.stringify(crumbs).replace(/</g, '\\u003c') + '</script>\n<!-- BRAND META END -->');
+    const body = '<div class="wrap"><main class="art static-art">' + (sec ? '<p class="cat"><a href="' + esc(secPath(sec)) + '">' + esc(sec.name) + '</a></p>' : '') + '<h1>' + esc(title) + '</h1>' + (a.subtitle ? '<p class="sub">' + esc(text(a.subtitle)) + '</p>' : '') + '<p class="meta">' + esc(a.author || SITE) + ' · ' + esc(kdate(a.published_at)) + '</p>' + (a.image_url ? '<figure><img src="' + esc(a.image_url) + '" alt="' + esc(title) + '"></figure>' : '') + '<div class="page-body">' + cleanBody(a.body) + '</div><p><a href="article.html?id=' + a.id + '">하베스트 타임스에서 기사 보기</a></p></main></div>';
     h = h.replace('<body data-page="article">', '<body data-page="article" data-article-id="' + a.id + '">').replace('<div id="app"></div>', '<div id="app">' + body + '</div>');
     keepFiles.add(a.id + '.html');
     const full = path.join(ROOT, 'news', a.id + '.html');
