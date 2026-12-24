@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://harvest-times.com/</loc><lastmod>2026-12-21</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>
-<url><loc>https://harvest-times.com/network.html</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+<url><loc>https://harvest-times.com/</loc><lastmod>2026-12-24</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>
+<url><loc>https://harvest-times.com/network.html</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/students/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://harvest-times.com/cover-story/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://harvest-times.com/news/</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
@@ -31,6 +31,8 @@
 <url><loc>https://harvest-times.com/mall.html?view=mall</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
 <url><loc>https://harvest-times.com/mall.html?view=pension</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
 <url><loc>https://harvest-times.com/organization.html</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+<url><loc>https://harvest-times.com/news/259</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://harvest-times.com/news/258</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/257</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/256</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/255</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -230,10 +232,10 @@
 <url><loc>https://harvest-times.com/news/144</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/145</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/148</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://harvest-times.com/news/146</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/149</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/147</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/237</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://harvest-times.com/news/146</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/236</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/160</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/167</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -243,12 +245,12 @@
 <url><loc>https://harvest-times.com/news/171</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/235</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/233</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://harvest-times.com/news/164</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/161</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/162</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/163</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/166</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/234</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://harvest-times.com/news/164</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/165</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/232</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/203</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -281,6 +283,7 @@
 <url><loc>https://harvest-times.com/news/151</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/152</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://harvest-times.com/news/150</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://harvest-times.com/network.html?id=20</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://harvest-times.com/network.html?id=19</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://harvest-times.com/network.html?id=18</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://harvest-times.com/network.html?id=17</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
