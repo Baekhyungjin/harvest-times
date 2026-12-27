@@ -91,6 +91,8 @@ async function home(U){
 }
 
 /* ---------------- 목록/검색 ---------------- */
+/* 주소창을 짧은 주소로 바꾸기 전에 기준 주소를 고정한다. 그래야 메뉴·기사 링크가 /news/news/… 처럼 잘못 붙지 않는다. */
+function pinBase(){ if(document.querySelector("base")) return; var b=document.createElement("base"); b.href=new URL(".",document.baseURI).href; document.head.insertBefore(b,document.head.firstChild); }
 async function list(U){
   var sid=U.q("s"), q=U.q("q"), pg=parseInt(U.q("p")||"1",10), sec=sid?U.sections.filter(function(s){return String(s.id)===sid;})[0]:null;
   var nt=sec&&U.netTab(sec); if(nt){ location.replace("network.html"+(nt==="all"?"":"?tab="+nt)); return; }
@@ -124,7 +126,7 @@ async function list(U){
   if(sec&&(sec.id===7119||String(sec.code||'').toLowerCase()==='journal'))intro+='<div class="section-note"><strong>하베스트 학술지</strong><p>하베스트대학교 교수님들의 학술 발표와 졸업생들의 논문을 모아 펴내는 학술지입니다. 호마다 기사를 누르면 발행 소식과 함께 전자책 보기와 원문 안내를 볼 수 있습니다.</p><p><a class="btn" href="https://harvest-k-university.com/bbs/board.php?bo_table=journal" target="_blank" rel="noopener">하베스트대학교 학술지 게시판</a></p></div>';
   document.querySelector('.ph-head').insertAdjacentHTML('afterend',intro);
   if(isArchive)document.querySelector('.views').hidden=true;
-  try{ var clean=sec&&!q&&U.secUrl(sec); if(clean&&/^[a-z0-9-]+\/$/.test(clean)&&/\/list(\.html)?$/.test(location.pathname)){ var rest=new URLSearchParams(location.search); rest.delete("s"); var qs=rest.toString(); history.replaceState(null,"",new URL(clean,document.baseURI).pathname+(qs?"?"+qs:"")+location.hash); } }catch(_){}
+  try{ var clean=sec&&!q&&U.secUrl(sec); if(clean&&/^[a-z0-9-]+\/$/.test(clean)&&/\/list(\.html)?$/.test(location.pathname)){ var rest=new URLSearchParams(location.search); rest.delete("s"); var qs=rest.toString(); pinBase(); history.replaceState(null,"",new URL(clean,document.baseURI).pathname+(qs?"?"+qs:"")+location.hash); } }catch(_){}
   bindCopy(U);
   [].forEach.call(document.querySelectorAll(".views button"),function(b){ b.classList.toggle("on",b.dataset.v===view); b.onclick=function(){localStorage.setItem("tn_view",b.dataset.v);location.reload();}; });
 }
@@ -141,7 +143,7 @@ async function article(U){
     if(canon) canon.href=seoUrl; var ogu=document.querySelector('meta[property="og:url"]'); if(ogu) ogu.content=seoUrl;
     if(seoDesc){ var md=document.querySelector('meta[name="description"]'); if(md) md.content=seoDesc; var ogd=document.querySelector('meta[property="og:description"]'); if(ogd) ogd.content=seoDesc; }
     var ogt=document.querySelector('meta[property="og:title"]'); if(ogt) ogt.content=a.title;
-    if(a.status==="published"&&/\/article(\.html)?$/.test(location.pathname)) history.replaceState(null,"",new URL(seoUrl).pathname+location.hash); }catch(_){}
+    if(a.status==="published"&&/\/article(\.html)?$/.test(location.pathname)) pinBase(); history.replaceState(null,"",new URL(seoUrl).pathname+location.hash); }catch(_){}
   var sk="art-"+a.id; if(!sessionStorage.getItem(sk)&&a.status==="published"){ sessionStorage.setItem(sk,"1"); TN.bump(a.id); }
   document.getElementById("app").innerHTML='<div class="wrap"><div class="cols"><main class="art">'+
    (a.status!=="published"?'<div class="notice">미리보기: 아직 발행되지 않은 기사입니다. (관리자만 볼 수 있습니다)</div>':"")+
