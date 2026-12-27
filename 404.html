@@ -10,6 +10,9 @@
   function miss() { document.getElementById('t').textContent = '페이지를 찾을 수 없습니다'; document.getElementById('d').textContent = '주소가 바뀌었거나 삭제된 페이지입니다. 첫 화면에서 다시 찾아 주세요.'; document.title = '페이지를 찾을 수 없습니다 | 하베스트 타임스'; }
   var p = location.pathname, m = p.match(/^\/news\/(\d+)(?:\.html)?\/?$/);
   if (m) { location.replace('/article.html?id=' + m[1] + location.hash); return; }
+  // 예전 버그로 /news/news/100, /journal/culture/ 처럼 메뉴 주소가 한 번 더 붙은 링크를 바로잡는다.
+  var dup = p.match(/^\/[a-z0-9-]+\/(.+)$/);
+  if (dup && !/^\d+(\.html)?\/?$/.test(dup[1])) { location.replace('/' + dup[1] + location.search + location.hash); return; }
   var seg = decodeURIComponent(p.replace(/^\/+|\/+$/g, '').split('/')[0] || '').toLowerCase();
   var c = window.TN_CONFIG || {};
   if (!seg || !c.SUPABASE_URL || !window.TN_SLUG) return miss();
